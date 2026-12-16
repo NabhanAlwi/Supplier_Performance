@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between mb-3"><h4>Pengelolaan Akun</h4><a class="btn btn-primary" href="{% url 'accounts:user_create' %}">+ Tambah akun</a></div>
+<div class="card"><table class="table mb-0"><thead><tr><th>Nama</th><th>Email</th><th>Peran</th><th>Status</th><th></th></tr></thead><tbody>
+{% for u in object_list %}<tr><td>{{ u.display_name }}</td><td>{{ u.email }}</td><td>{{ u.get_role_display }}</td>
+<td>{% if u.is_active %}<span class="badge text-bg-success">Aktif</span>{% else %}<span class="badge text-bg-secondary">Nonaktif</span>{% endif %}</td>
+<td><a href="{% url 'accounts:user_update' u.pk %}">Ubah</a></td></tr>{% endfor %}</tbody></table></div>
+{% include "_pager.html" %}
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between mb-3"><h4>{{ object.number }} <span class="badge text-bg-secondary fs-6">{{ object.get_status_display }}</span></h4>
+<div class="d-flex gap-2">{% if object.status == 'open' or object.status == 'partial' %}<a class="btn btn-primary" href="{% url 'procurement:gr_create' %}?po={{ object.pk }}">Catat penerimaan</a>{% endif %}
+{% if object.status == 'open' %}<form method="post" action="{% url 'procurement:po_cancel' object.pk %}">{% csrf_token %}<button class="btn btn-outline-danger">Batalkan</button></form>{% endif %}</div></div>
+<div class="card p-3 mb-3">Pemasok: <b>{{ object.supplier }}</b> · Dipesan {{ object.order_date|date:"d M Y" }} · Dijanjikan {{ object.promised_date|date:"d M Y" }}
+{% if completed_on %} · Selesai diterima {{ completed_on|date:"d M Y" }}{% endif %}</div>
+<div class="card"><table class="table mb-0"><thead><tr><th>Barang</th><th>Dipesan</th><th>Diterima</th><th>Baik</th></tr></thead><tbody>
+{% for r in rows %}<tr><td>{{ r.item.item_name }}</td><td>{{ r.item.ordered_quantity|floatformat:"-2" }} {{ r.item.unit }}</td><td>{{ r.received|floatformat:"-2" }}</td><td>{{ r.good|floatformat:"-2" }}</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

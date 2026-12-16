@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between mb-3"><h4>Data Pemasok</h4><a class="btn btn-primary" href="{% url 'suppliers:create' %}">+ Tambah pemasok</a></div>
+<form class="mb-3"><input class="form-control" name="q" value="{{ request.GET.q }}" placeholder="Cari nama, kode, kategori…"></form>
+<div class="card"><table class="table mb-0"><thead><tr><th>Kode</th><th>Nama</th><th>Kategori</th><th>Kontak</th><th>Status</th><th></th></tr></thead><tbody>
+{% for s in object_list %}<tr><td>{{ s.code }}</td><td>{{ s.name }}</td><td>{{ s.category }}</td><td>{{ s.contact }}</td>
+<td>{% if s.is_active %}<span class="badge text-bg-success">Aktif</span>{% else %}<span class="badge text-bg-secondary">Nonaktif</span>{% endif %}</td>
+<td><a href="{% url 'suppliers:update' s.pk %}">Ubah</a></td></tr>{% empty %}<tr><td colspan="6" class="text-secondary">Belum ada pemasok.</td></tr>{% endfor %}</tbody></table></div>
+{% include "_pager.html" %}
+{% endblock %}

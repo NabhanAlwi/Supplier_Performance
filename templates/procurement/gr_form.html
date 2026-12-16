@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+{% if not po %}
+<div class="card p-4"><h4>Pilih Purchase Order</h4>
+{% for p in open_pos %}<a class="d-block py-2 border-bottom" href="?po={{ p.pk }}">{{ p.number }} — {{ p.supplier }} (janji {{ p.promised_date|date:"d M Y" }})</a>
+{% empty %}<p class="text-secondary mb-0">Tidak ada PO yang menunggu penerimaan.</p>{% endfor %}</div>
+{% else %}
+<div class="card p-4"><h4 class="mb-1">Penerimaan {{ po.number }}</h4><p class="text-secondary">{{ po.supplier }} · dijanjikan {{ po.promised_date|date:"d M Y" }}</p>
+<form method="post" novalidate>{% csrf_token %}<input type="hidden" name="po" value="{{ po.pk }}">{{ form.as_div }}
+<h6 class="mt-4">Barang diterima <small class="text-secondary">(isi 0 bila belum datang)</small></h6>{{ formset.management_form }}
+{% for f in formset %}<div class="row g-2 mb-3"><div class="col-12 fw-semibold">{{ f.initial.label }}</div>{{ f.po_item_id }}
+{% for field in f.visible_fields %}<div class="col">{{ field.label_tag }}{{ field }}{{ field.errors }}</div>{% endfor %}{{ f.non_field_errors }}</div>{% endfor %}
+<button class="btn btn-primary">Simpan penerimaan</button></form></div>
+{% endif %}
+{% endblock %}

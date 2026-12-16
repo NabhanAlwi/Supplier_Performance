@@ -1,0 +1,3 @@
+<form class="d-flex gap-2 align-items-end"><div><label class="form-label small mb-0">Periode</label>
+<input type="month" name="period" class="form-control" value="{{ period }}" onchange="this.form.submit()"></div>
+{% if extra %}{{ extra }}{% endif %}</form>

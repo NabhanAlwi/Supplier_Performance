@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between mb-3"><h4>Penerimaan Barang</h4><a class="btn btn-primary" href="{% url 'procurement:gr_create' %}">+ Catat penerimaan</a></div>
+<div class="card"><table class="table mb-0"><thead><tr><th>No.</th><th>PO</th><th>Pemasok</th><th>Tgl terima</th><th>Dicatat oleh</th></tr></thead><tbody>
+{% for g in object_list %}<tr><td>{{ g.number }}</td><td><a href="{% url 'procurement:po_detail' g.po.pk %}">{{ g.po.number }}</a></td><td>{{ g.po.supplier }}</td><td>{{ g.receipt_date|date:"d M Y" }}</td><td>{{ g.received_by.display_name }}</td></tr>
+{% empty %}<tr><td colspan="5" class="text-secondary">Belum ada penerimaan.</td></tr>{% endfor %}</tbody></table></div>
+{% include "_pager.html" %}
+{% endblock %}

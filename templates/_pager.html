@@ -1,0 +1,5 @@
+{% if page_obj.has_other_pages %}<div class="d-flex gap-2 justify-content-end">
+{% if page_obj.has_previous %}<a class="btn btn-sm btn-outline-secondary" href="?{% if request.GET.q %}q={{ request.GET.q|urlencode }}&{% endif %}{% if request.GET.status %}status={{ request.GET.status|urlencode }}&{% endif %}page={{ page_obj.previous_page_number }}">‹</a>{% endif %}
+<span class="small text-secondary align-self-center">{{ page_obj.number }}/{{ page_obj.paginator.num_pages }}</span>
+{% if page_obj.has_next %}<a class="btn btn-sm btn-outline-secondary" href="?{% if request.GET.q %}q={{ request.GET.q|urlencode }}&{% endif %}{% if request.GET.status %}status={{ request.GET.status|urlencode }}&{% endif %}page={{ page_obj.next_page_number }}">›</a>{% endif %}
+</div>{% endif %}

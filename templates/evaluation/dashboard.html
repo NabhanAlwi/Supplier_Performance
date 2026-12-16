@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-end mb-3"><h4>Gambaran Usaha Anda</h4>{% include "evaluation/_period.html" %}</div>
+<div class="row g-3 mb-3">
+ <div class="col-md-4"><div class="card p-3"><div class="text-secondary small">Pemasok aktif</div><div class="score">{{ active_suppliers }}</div></div></div>
+ <div class="col-md-4"><div class="card p-3"><div class="text-secondary small">Pemesanan bulan ini</div><div class="score">{{ po_count }}</div></div></div>
+ <div class="col-md-4"><div class="card p-3"><div class="text-secondary small">Rata-rata skor</div><div class="score">{{ avg_score|floatformat:1|default:"—" }}</div></div></div></div>
+<div class="row g-3"><div class="col-md-7"><div class="card p-3"><h6>Peringkat teratas</h6>
+{% for s in top %}<div class="d-flex justify-content-between py-1"><span>#{{ s.rank }} {{ s.supplier }}</span><span class="score fs-6">{{ s.final_score }}</span></div>{% empty %}<p class="text-secondary mb-0">Belum ada skor. Gunakan “Hitung ulang” di Analisis Kinerja.</p>{% endfor %}</div></div>
+<div class="col-md-5"><div class="card p-3"><h6>Perlu ditindaklanjuti</h6>
+{% for s in need_action %}<div class="py-1">{{ s.supplier }} — <span class="text-warning">{{ s.category }}</span></div>{% empty %}<p class="text-secondary mb-0">Tidak ada.</p>{% endfor %}</div></div></div>
+{% endblock %}

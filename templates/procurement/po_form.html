@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card p-4"><h4 class="mb-3">Buat Purchase Order</h4>
+<form method="post" novalidate>{% csrf_token %}{{ form.as_div }}
+<h6 class="mt-4">Rincian barang</h6>{{ formset.management_form }}
+{% if formset.non_form_errors %}<div class="alert alert-danger">{{ formset.non_form_errors }}</div>{% endif %}
+{% for f in formset %}<div class="row g-2 mb-2">{% for field in f.visible_fields %}<div class="col">{{ field.label_tag }}{{ field }}{{ field.errors }}</div>{% endfor %}{% for h in f.hidden_fields %}{{ h }}{% endfor %}</div>{% endfor %}
+<button class="btn btn-primary mt-3">Simpan PO</button></form></div>
+{% endblock %}
